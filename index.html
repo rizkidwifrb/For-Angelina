@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Untuk Angelina ✨</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@300;500&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #ffafbd;
+            --soft-peach: #ffc3a0;
+            --dark-text: #5d4037;
+            --accent-pink: #ff85a1;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffafbd 50%, #ffc3a0 100%);
+            font-family: 'Quicksand', sans-serif;
+            overflow: hidden;
+            color: var(--dark-text);
+            text-align: center;
+        }
+
+        /* Dekorasi Sparkle/Hati Melayang */
+        .heart {
+            position: absolute;
+            color: rgba(255, 255, 255, 0.6);
+            user-select: none;
+            pointer-events: none;
+            animation: float 10s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Container Utama */
+        .container {
+            padding: 20px;
+            z-index: 10;
+            max-width: 90%;
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* Headline Styling */
+        .headline {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            line-height: 1.2;
+            margin-bottom: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0; /* Menempel seperti teks biasa */
+            cursor: default;
+        }
+
+        /* Kata-kata dipisahkan agar spasi tetap rapi */
+        .word {
+            display: flex;
+            margin-right: 15px; /* Jarak antar kata */
+        }
+
+        .letter {
+            display: inline-block;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .letter:hover, .letter:active {
+            color: var(--accent-pink);
+            transform: scale(1.2) translateY(-5px);
+            text-shadow: 0 10px 20px rgba(255, 133, 161, 0.3);
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        /* Modal / Popup */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.4);
+            backdrop-filter: blur(8px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+        }
+
+        .modal {
+            background: white;
+            padding: 40px 30px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 320px;
+            width: 85%;
+            position: relative;
+            transform: scale(0.7);
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .modal.active {
+            transform: scale(1);
+            opacity: 1;
+        }
+
+        .modal-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            line-height: 1.4;
+            color: #d63384;
+            margin-bottom: 20px;
+        }
+
+        .close-btn {
+            background: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 50px;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .close-btn:hover { background: var(--accent-pink); }
+
+        /* Music Toggle */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            padding: 10px;
+            border-radius: 50%;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            cursor: pointer;
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .word { margin-right: 10px; }
+            .headline { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Tombol Musik -->
+    <div class="music-control" onclick="toggleMusic()" id="musicBtn">
+        🎵
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="kota-ini-tak-sama-tanpamu.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="container">
+        <div class="headline" id="headline">
+            <!-- Akan diisi oleh JavaScript -->
+        </div>
+        <p class="subtitle">tap hurufnya 1 per 1</p>
+    </div>
+
+    <!-- Modal Popup -->
+    <div class="overlay" id="overlay">
+        <div class="modal" id="modal">
+            <div class="modal-text" id="modalContent"></div>
+            <button class="close-btn" onclick="closeModal()">Tutup</button>
+        </div>
+    </div>
+
+    <script>
+        const messageMap = {
+            'K1': "Kamu itu indah dengan cara yang bikin hati aku tenang.",
+            'A1': "Aku selalu senang setiap kali lihat senyum kamu.",
+            'M1': "Manis kamu tuh bukan cuma di wajah, tapi juga di hati.",
+            'U1': "Untuk aku, kamu itu salah satu hal terbaik yang pernah hadir.",
+            'C1': "Cantik kamu itu bukan cuma kelihatan, tapi juga kerasa.",
+            'A2': "Aku suka cara kamu bikin semuanya terasa lebih hangat.",
+            'N1': "Nggak ada yang biasa dari kamu, semuanya selalu spesial.",
+            'T1': "Tiap dekat kamu, rasanya hari jadi lebih indah.",
+            'I1': "Indah banget rasanya bisa kenal kamu.",
+            'K2': "Kalau disuruh pilih yang paling bikin nyaman, ya kamu.",
+            'A3': "Angelina, nama kamu aja udah seindah orangnya.",
+            'N2': "Ngelihat kamu tuh selalu berhasil bikin hati aku luluh.",
+            'G1': "Gimana ya, kamu tuh punya cara sendiri buat bikin dunia lebih cantik.",
+            'E1': "Entah kenapa, tiap ada kamu semuanya terasa lebih tenang.",
+            'L1': "Lembutnya kamu itu bikin aku betah lama-lama dekat kamu.",
+            'I2': "Ingat ya, kamu secantik itu, bahkan lebih dari yang kamu kira.",
+            'N3': "Nggak perlu jadi siapa-siapa lagi, jadi kamu aja udah luar biasa.",
+            'A4': "Aku cuma mau kamu tahu, kamu benar-benar spesial."
+        };
+
+        const phrase = ["KAMU", "CANTIK", "ANGELINA"];
+        const headlineEl = document.getElementById('headline');
+        const overlay = document.getElementById('overlay');
+        const modal = document.getElementById('modal');
+        const modalContent = document.getElementById('modalContent');
+        const bgMusic = document.getElementById('bgMusic');
+        let musicPlaying = false;
+
+        // Render Headline
+        let letterCounts = {};
+        phrase.forEach(word => {
+            const wordDiv = document.createElement('div');
+            wordDiv.className = 'word';
+            
+            word.split('').forEach(char => {
+                const span = document.createElement('span');
+                span.className = 'letter';
+                span.innerText = char;
+                
+                // Track letter index for unique message
+                letterCounts[char] = (letterCounts[char] || 0) + 1;
+                const key = char + letterCounts[char];
+                
+                span.onclick = () => showMessage(key, span);
+                wordDiv.appendChild(span);
+            });
+            headlineEl.appendChild(wordDiv);
+        });
+
+        function showMessage(key, element) {
+            // Animasi Bounce
+            element.style.transform = "scale(1.4) translateY(-10px)";
+            setTimeout(() => element.style.transform = "", 300);
+
+            modalContent.innerText = messageMap[key];
+            overlay.style.display = 'flex';
+            setTimeout(() => modal.classList.add('active'), 10);
+            
+            // Auto play music on first click if blocked
+            if(!musicPlaying) toggleMusic();
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            setTimeout(() => {
+                overlay.style.display = 'none';
+            }, 300);
+        }
+
+        function toggleMusic() {
+            if (bgMusic.paused) {
+                bgMusic.play().catch(e => console.log("Autoplay blocked"));
+                musicPlaying = true;
+                document.getElementById('musicBtn').innerText = '⏸️';
+            } else {
+                bgMusic.pause();
+                musicPlaying = false;
+                document.getElementById('musicBtn').innerText = '🎵';
+            }
+        }
+
+        // Create Floating Hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 5 + 5) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 10000);
+        }
+        setInterval(createHeart, 800);
+
+        // Close modal on click outside
+        overlay.onclick = (e) => { if(e.target === overlay) closeModal(); };
+    </script>
+</body>
+</html>
